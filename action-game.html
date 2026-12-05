@@ -1,593 +1,261 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <title>Cadencea</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111214" />
+  <meta name="description" content="Action and adventure games curated on Cadencea Games." />
+  <title>Action &amp; Adventure — Cadencea Games</title>
 
-    <!-- ICON -->
-    <link rel="icon" type="image/png"
-        href="https://freepngdesign.com/content/uploads/images/banana-style-letter-c-4363.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 
-    <style>
-        body {
-            margin: 0;
-            background: radial-gradient(circle at top, #111827, #0B0F1A);
-            font-family: sans-serif;
-            color: #E5E7EB;
-        }
-
-        /* HEADER */
-        .header {
-            background: linear-gradient(180deg, #0B0F1A, #111827);
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 2px solid #1F2937;
-        }
-
-        .logo {
-            font-family: Orbitron;
-            font-size: 8vw;
-            letter-spacing: 6px;
-            margin: 0;
-            transition: 0.3s;
-            display: inline-block;
-            color: #E5E7EB;
-            text-shadow: 0 0 25px #8B5CF6;
-        }
-
-        .logo:hover {
-            transform: scale(1.1);
-            text-shadow: 0 0 700px #8B5CF6, 0 0 10px #22D3EE;
-        }
-
-        .header h3 {
-            color: #F43F5E;
-            letter-spacing: 2px;
-        }
-
-        /* NOTICE BAR */
-        marquee {
-            background: #111827;
-            padding: 12px 0;
-            border-bottom: 1px solid #1F2937;
-        }
-
-        marquee h5 {
-            color: #9CA3AF;
-            margin: 0;
-        }
-
-        #Header_discription {
-            font-family: cursive;
-            text-decoration: line-through;
-
-        }
-
-
-        /* SECTION TITLES */
-        .title {
-            font-family: sans-serif;
-            margin-left: 30px;
-        }
-
-        .action {
-            color: #22D3EE;
-        }
-
-        .horror {
-            color: #F43F5E;
-        }
-
-        .racing {
-            color: #4ADE80;
-        }
-
-        .sports {
-            color: #8B5CF6;
-        }
-
-        /* GAME CARD */
-        .game {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 30px;
-            align-items: center;
-            background: #111827;
-            margin: 20px;
-            border-radius: 12px;
-            border: 1px solid #1F2937;
-            transition: 0.3s;
-        }
-
-        .game:hover {
-            transform: scale(1.02);
-            border-color: #8B5CF6;
-            box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
-        }
-
-        .game img {
-            width: 100%;
-            max-width: 300px;
-            border-radius: 10px;
-            border: 2px solid #1F2937;
-            transition: 0.3s;
-        }
-
-        .game img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px #22D3EE;
-        }
-
-        .game-text {
-            flex: 1;
-            font-size: 16px;
-            line-height: 1.6;
-            color: #9CA3AF;
-        }
-
-        .redirect {
-            color: #F43F5E;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #0B0F1A;
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #1F2937;
-        }
-
-        footer a {
-            color: #22D3EE;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-shadow: 0 0 10px #22D3EE;
-        }
-
-        /* POPUP */
-        .popup {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-        }
-
-        .popup-content {
-            background: #111827;
-            padding: 20px;
-            margin: 20% auto;
-            width: 80%;
-            max-width: 300px;
-            text-align: center;
-            border-radius: 10px;
-            border: 1px solid #1F2937;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .popup button {
-            margin-top: 10px;
-            padding: 8px 15px;
-            background: #8B5CF6;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 6px;
-        }
-
-        .popup button:hover {
-            box-shadow: 0 0 10px #8B5CF6;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* MOBILE */
-        @media (max-width: 768px) {
-            .game {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .title {
-                text-align: center;
-                margin-left: 0;
-            }
-
-            .logo:hover,
-            .game img:hover {
-                transform: none;
-                box-shadow: none;
-                text-shadow: none;
-            }
-        }
-    </style>
+  <noscript>
+    <style>.reveal, [data-hero-stagger] { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Cadencea Games</span>
+        <span class="brand-byline">by Shourya Sinha</span>
+      </a>
 
-    <!-- HEADER -->
-    <div class="header">
-        <h1 class="logo">CADENCEA</h1>
-        <h3 id="Header_discription">NEW ERA OF GAMES</h3>
-    </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">All</a></li>
+        <li><a class="is-active" href="action-game.html">Action</a></li>
+        <li><a href="horror-games.html">Horror</a></li>
+        <li><a href="racing.html">Racing</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li class="nav-indicator" aria-hidden="true"></li>
+      </ul>
 
-    <marquee>
-        <h5>
-            Please note that Cadencea doesn't support illegal downloads. All links are external.All the images are used
-            for Representation purpose only!!!
-        </h5>
-    </marquee><br><br>
-    <center><input type="text" id="searchBox" onkeyup="showSuggestions()" placeholder="please use small letters only">
-        <div id="suggestions"></div>
-        <button id="searchBtn" onclick="goToContent()">Search</button>
-    </center>
-    <!-- gta v-->
-    <h1 id="Grand Theft Auto V" class="title action">Grand Theft Auto V</h1>
-    <div class="game">
-        <a href="https://gofile.io/d/TDabIh" target="_blank">
-            <img src="https://m.media-amazon.com/images/I/71UUdPcdR7L._AC_UF894,1000_QL80_.jpg">
-        </a>
+      <div class="nav-actions">
+        <a class="button header-link" href="https://cadenceaofficial.github.io/Shourya-Sinha/">Cadencea</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
 
-        <div class="game-text">
-            Grand Theft Auto V (GTA 5) is a critically acclaimed 2013
-            action-adventure game by Rockstar Games set in the open-world
-            state of San Andreas, including Los Santos. It follows three
-            main characters—Michael, Franklin, and Trevor—as they
-            execute heists under pressure from criminal elements and
-            the government.
-            <br><br>
-            <b class="redirect">Tap image to Download</b>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <a class="breadcrumb" href="index.html" data-hero-stagger style="--stagger: 0">&larr; All categories</a>
+        <h1 id="hero-title" data-hero-stagger style="--stagger: 1">Action &amp; Adventure</h1>
+        <p class="hero-copy" data-hero-stagger style="--stagger: 2">Open-world classics, story-driven campaigns, and tactical action titles.</p>
+        <p class="hero-note" data-hero-stagger style="--stagger: 3">All links lead to external third-party sources. Cover images are used for reference only.</p>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="catalog-toolbar reveal">
+          <div class="catalog-heading">
+            <h2 id="catalog-title">Titles</h2>
+            <p class="catalog-meta num" id="catalogCount" data-unit="titles" data-singular="title">12 titles</p>
+          </div>
+
+          <label class="search-field" for="catalogSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input class="search-input" id="catalogSearch" type="search" placeholder="Search action games…" autocomplete="off" aria-label="Search action games" />
+          </label>
         </div>
-    </div>
 
-    <!-- rdr 2-->
-    <h1 id="Red Dead Redemption 2" class="title horror">Red Dead Redemption 2</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/red-dead-redemption-2-download-for-pc-20/" target="_blank">
-            <img src="https://mrpcgamer.net/wp-content/uploads/2024/05/Red_Dead_Redemption_2_main_jpg.webp">
-        </a>
+        <div class="catalog-list">
+          <article class="catalog-row reveal" style="--delay: 0ms" data-search="grand theft auto v gta 5 rockstar">
+            <a class="catalog-thumb" href="https://gofile.io/d/TDabIh" target="_blank" rel="noopener noreferrer">
+              <img src="https://m.media-amazon.com/images/I/71UUdPcdR7L._AC_UF894,1000_QL80_.jpg" alt="Grand Theft Auto V" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>01</span><span>&middot;</span><span>2013</span></div>
+              <h3 class="catalog-title"><a href="https://gofile.io/d/TDabIh" target="_blank" rel="noopener noreferrer">Grand Theft Auto V</a></h3>
+              <p class="catalog-desc">Open-world action-adventure set in San Andreas and Los Santos, following Michael, Franklin, and Trevor through coordinated heists.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://gofile.io/d/TDabIh" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
 
-        <div class="game-text">
-            Red Dead Redemption 2
-            (RDR2) is a critically acclaimed 2018 action-adventure
-            game developed by Rockstar Games, set in a hyper-realistic
-            1899 American Wild West. Players control outlaw Arthur Morgan,
-            navigating the decline of the Wild West era while dealing
-            with internal gang loyalty and external pressures from
-            lawmen, says Fandom.
-            <br><br>
-            <b class="redirect">Tap image to download</b>
+          <article class="catalog-row reveal" style="--delay: 50ms" data-search="red dead redemption 2 rdr2 rockstar">
+            <a class="catalog-thumb" href="https://oceantogames.com/red-dead-redemption-2-download-for-pc-20/" target="_blank" rel="noopener noreferrer">
+              <img src="https://mrpcgamer.net/wp-content/uploads/2024/05/Red_Dead_Redemption_2_main_jpg.webp" alt="Red Dead Redemption 2" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>02</span><span>&middot;</span><span>2018</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/red-dead-redemption-2-download-for-pc-20/" target="_blank" rel="noopener noreferrer">Red Dead Redemption 2</a></h3>
+              <p class="catalog-desc">Set in 1899 America, follow outlaw Arthur Morgan and the Van der Linde gang as the frontier era draws to a close.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/red-dead-redemption-2-download-for-pc-20/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 100ms" data-search="grand theft auto san andreas gta cj">
+            <a class="catalog-thumb" href="https://oceantogames.com/gta-san-andreas-download-download-link/" target="_blank" rel="noopener noreferrer">
+              <img src="https://posterwa.com/cdn/shop/files/GAMES8_88fee65b-3c95-4b4d-accc-1b098cfbb2ad.jpg?v=1713855915" alt="Grand Theft Auto: San Andreas" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>03</span><span>&middot;</span><span>2004</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/gta-san-andreas-download-download-link/" target="_blank" rel="noopener noreferrer">Grand Theft Auto: San Andreas</a></h3>
+              <p class="catalog-desc">Carl &ldquo;CJ&rdquo; Johnson returns to Los Santos in 1992 to rebuild his crew and navigate organized crime across three cities.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/gta-san-andreas-download-download-link/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 150ms" data-search="mafia ii 2">
+            <a class="catalog-thumb" href="https://oceantogames.com/mafia-ii-complete-free-download/" target="_blank" rel="noopener noreferrer">
+              <img src="https://gaming-cdn.com/images/products/6970/orig/mafia-definitive-edition-definitive-edition-pc-game-steam-europe-cover.jpg?v=1704899872" alt="Mafia II" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>04</span><span>&middot;</span><span>2010</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/mafia-ii-complete-free-download/" target="_blank" rel="noopener noreferrer">Mafia II</a></h3>
+              <p class="catalog-desc">Narrative-driven third-person crime drama set in 1940s&ndash;50s Empire Bay, following Vito Scaletta&rsquo;s rise through the mob.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/mafia-ii-complete-free-download/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 200ms" data-search="minecraft legends strategy">
+            <a class="catalog-thumb" href="https://oceantogames.com/minecraft-legends-v1-18-14350-free-download/" target="_blank" rel="noopener noreferrer">
+              <img src="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70070000015808/85cfbe0c923e4b43f11c1c59dcfa97aeeb94dc7eb64491da1f3c3cdce8e5d988" alt="Minecraft Legends" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>05</span><span>&middot;</span><span>2023</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/minecraft-legends-v1-18-14350-free-download/" target="_blank" rel="noopener noreferrer">Minecraft Legends</a></h3>
+              <p class="catalog-desc">Action-strategy game where players unite the Overworld, build defenses, and command allies against a Piglin invasion.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/minecraft-legends-v1-18-14350-free-download/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 250ms" data-search="god of war kratos">
+            <a class="catalog-thumb" href="https://oceantogames.com/god-of-war-pc-game/" target="_blank" rel="noopener noreferrer">
+              <img src="https://m.media-amazon.com/images/I/71v6kczDs4L._AC_UF894,1000_QL80_.jpg" alt="God of War" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>06</span><span>&middot;</span><span>2018</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/god-of-war-pc-game/" target="_blank" rel="noopener noreferrer">God of War</a></h3>
+              <p class="catalog-desc">Kratos and his son Atreus journey through the Norse realms, blending weighty melee combat with mythic storytelling.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/god-of-war-pc-game/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 0ms" data-search="poppy playtime chapter 2">
+            <a class="catalog-thumb" href="https://oceantogames.com/poppy-playtime-chapter-2/" target="_blank" rel="noopener noreferrer">
+              <img src="https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000078463/915dbdeee317f55c0fc7ddbd36083794fce2852a5825d999ccea0e91d8c44306" alt="Poppy Playtime: Chapter 2" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>07</span><span>&middot;</span><span>2022</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/poppy-playtime-chapter-2/" target="_blank" rel="noopener noreferrer">Poppy Playtime: Chapter 2</a></h3>
+              <p class="catalog-desc">First-person puzzle-adventure set deeper inside the abandoned Playtime Co. factory with new GrabPack mechanics.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/poppy-playtime-chapter-2/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 50ms" data-search="call of duty modern warfare 3 iii cod">
+            <a class="catalog-thumb" href="https://www.apunkasoftware.net/vlink/02120846617" target="_blank" rel="noopener noreferrer">
+              <img src="https://m.media-amazon.com/images/M/MV5BMzc4NDc2OWItMTJmNy00MWQxLWExMzktNGIwYjA3MGVlZTE3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Call of Duty: Modern Warfare III" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>08</span><span>&middot;</span><span>2023</span></div>
+              <h3 class="catalog-title"><a href="https://www.apunkasoftware.net/vlink/02120846617" target="_blank" rel="noopener noreferrer">Call of Duty: Modern Warfare III</a></h3>
+              <p class="catalog-desc">First-person shooter continuing Task Force 141&rsquo;s pursuit of Vladimir Makarov alongside multiplayer and open-world Zombies.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://www.apunkasoftware.net/vlink/02120846617" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 100ms" data-search="grand theft auto 4 iv gta niko bellic">
+            <a class="catalog-thumb" href="https://oceantogames.com/grand-theft-auto-4-download-pc-reviews-v17-6/" target="_blank" rel="noopener noreferrer">
+              <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/178d09c8-fd53-4dab-88d1-682e2a8c2610/d95dkrb-d1f19b19-fd51-4f90-8ea5-aaca17c915d6.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8xNzhkMDljOC1mZDUzLTRkYWItODhkMS02ODJlMmE4YzI2MTAvZDk1ZGtyYi1kMWYxOWIxOS1mZDUxLTRmOTAtOGVhNS1hYWNhMTdjOTE1ZDYuanBnIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.Jb3pBvJ0oVwzuil79NqMfl74DagnZ02vMLj7dKWTgdo" alt="Grand Theft Auto IV" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>09</span><span>&middot;</span><span>2008</span><span>&middot;</span><span>Server&rsquo;s Owned</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/grand-theft-auto-4-download-pc-reviews-v17-6/" target="_blank" rel="noopener noreferrer">Grand Theft Auto IV</a></h3>
+              <p class="catalog-desc">Gritty Liberty City crime story following Niko Bellic as he is drawn into the city&rsquo;s criminal underworld.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/grand-theft-auto-4-download-pc-reviews-v17-6/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 150ms" data-search="resident evil 7 biohazard gold edition">
+            <a class="catalog-thumb" href="https://oceantogames.com/biohazard/" target="_blank" rel="noopener noreferrer">
+              <img src="https://image.api.playstation.com/vulcan/ap/rnd/202206/0201/KPgauiM2Yd0ddbZZwXXOdfqh.png" alt="Resident Evil 7 Biohazard Gold Edition" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>10</span><span>&middot;</span><span>2017</span><span>&middot;</span><span>Server&rsquo;s Owned</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/biohazard/" target="_blank" rel="noopener noreferrer">Resident Evil 7 Biohazard Gold Edition</a></h3>
+              <p class="catalog-desc">Includes the main campaign plus Banned Footage Vol. 1 &amp; 2, End of Zoe, and the Not a Hero epilogue chapter.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/biohazard/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 200ms" data-search="grand theft auto vice city gta tommy vercetti">
+            <a class="catalog-thumb" href="https://oceantogames.com/gta-vice-city-download-pc-working-link-step-2/" target="_blank" rel="noopener noreferrer">
+              <img src="https://posterspy.com/wp-content/uploads/2016/04/ViceCity.png" alt="Grand Theft Auto: Vice City" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>11</span><span>&middot;</span><span>2002</span><span>&middot;</span><span>Server&rsquo;s Owned</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/gta-vice-city-download-pc-working-link-step-2/" target="_blank" rel="noopener noreferrer">Grand Theft Auto: Vice City</a></h3>
+              <p class="catalog-desc">Set in a stylized 1986 Miami, follow Tommy Vercetti&rsquo;s rise to power across Vice City.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/gta-vice-city-download-pc-working-link-step-2/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 250ms" data-search="bully scholarship edition jimmy hopkins">
+            <a class="catalog-thumb" href="https://oceantogames.com/bully-scholarship-free-download/" target="_blank" rel="noopener noreferrer">
+              <img src="https://allkeys.in/wp-content/uploads/2024/04/Bully-Scholarship-Edition-430x645.png" alt="Bully: Scholarship Edition" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>12</span><span>&middot;</span><span>2008</span><span>&middot;</span><span>Server&rsquo;s Owned</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/bully-scholarship-free-download/" target="_blank" rel="noopener noreferrer">Bully: Scholarship Edition</a></h3>
+              <p class="catalog-desc">Open-world boarding school adventure following Jimmy Hopkins as he navigates cliques and classes at Bullworth Academy.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/bully-scholarship-free-download/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
         </div>
+
+        <p class="empty-state" id="emptyState" hidden>No matching titles in Action &amp; Adventure.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-note">Built by Shourya Sinha. Suggest a game to add to the directory.</p>
+        <p style="margin-top: 6px;">&copy; 2026 Cadencea &middot; India</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/iamshourya_kanha" target="_blank" rel="noopener noreferrer">Instagram &nearr;</a>
+        <a href="index.html">All categories</a>
+      </div>
     </div>
+  </footer>
 
-    <!-- gta san andreas -->
-    <h1 id="Grand Theft Auto: San Andreas" class="title racing">Grand Theft Auto San Andreas</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/gta-san-andreas-download-download-link/" target="_blank">
-            <img src="https://posterwa.com/cdn/shop/files/GAMES8_88fee65b-3c95-4b4d-accc-1b098cfbb2ad.jpg?v=1713855915">
-        </a>
-
-        <div class="game-text">
-            Grand Theft Auto: San Andreas (2004) is a seminal open-world action-adventure
-            game by Rockstar Games, set in a fictionalized 1992 California. Players control
-            Carl "CJ" Johnson, who returns to Los Santos after his mother's murder, striving
-            to rebuild his gang, battle corrupt police, and navigate organized crime
-            across three cities.
-            <br><br>
-            <b class="redirect">Tap image to download</b>
-        </div>
-    </div>
-
-    <!-- SPORTS -->
-    <h1 id="Mafia II" class="title sports">Mafia II</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/mafia-ii-complete-free-download/" target="_blank">
-            <img
-                src="https://gaming-cdn.com/images/products/6970/orig/mafia-definitive-edition-definitive-edition-pc-game-steam-europe-cover.jpg?v=1704899872">
-        </a>
-
-        <div class="game-text">
-            Mafia II
-            is a narrative-driven, third-person action-adventure game
-            set in the 1940s-50s in fictional Empire Bay, focusing on
-            Vito Scaletta’s rise through the mob. Known for its
-            atmospheric, cinematic story similar to "Goodfellas," the
-            game combines cover-based shooting and driving, with a
-            remastered Definitive Edition available
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- minecraft -->
-    <h1 id="Minecraft Legends" class="title sports">Minecraft Legends</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/minecraft-legends-v1-18-14350-free-download/" target="_blank">
-            <img
-                src="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70070000015808/85cfbe0c923e4b43f11c1c59dcfa97aeeb94dc7eb64491da1f3c3cdce8e5d988">
-        </a>
-
-        <div class="game-text">
-            Minecraft Legends is an action-strategy game (2023) by Mojang
-            Studios and Blackbird Interactive, where you unite the Overworld
-            to defend against a Piglin invasion. Players explore, build
-            defenses, and command armies of mobs in real-time battles
-            to destroy Piglin bases. It features campaign, co-op, and
-            4v4 PvP modes.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- god of war -->
-    <h1 id="God Of War" class="title sports">God Of War</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/god-of-war-pc-game/" target="_blank">
-            <img src="https://m.media-amazon.com/images/I/71v6kczDs4L._AC_UF894,1000_QL80_.jpg">
-        </a>
-
-        <div class="game-text">
-            God of War is a renowned action-adventure franchise centered on
-            Kratos, a Spartan warrior who, after being tricked into killing
-            his family, rebels against the Olympian gods. Developed by Santa
-            Monica Studio, the series features brutal combat, traversing from
-            Greek mythology, where Kratos becomes the new God of War, to
-            Norse mythology in the 2018 reboot.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- poppy playtime 2 -->
-    <h1 id="Poppy Playtime: Chapter 2" class="title sports">Poppy Playtime Chapter 2</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/poppy-playtime-chapter-2/" target="_blank">
-            <img
-                src="https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000078463/915dbdeee317f55c0fc7ddbd36083794fce2852a5825d999ccea0e91d8c44306">
-        </a>
-
-        <div class="game-text">
-            God of War is a renowned action-adventure franchise centered on
-            Kratos, a Spartan warrior who, after being tricked into killing
-            his family, rebels against the Olympian gods. Developed by Santa
-            Monica Studio, the series features brutal combat, traversing from
-            Greek mythology, where Kratos becomes the new God of War, to
-            Norse mythology in the 2018 reboot.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- call of duty mordern warfare 3 -->
-    <h1 id="Call Of Duty Mordern Warfare 3" class="title sports">Call of Duty: Modern Warfare III</h1>
-    <div class="game">
-        <a href="https://www.apunkasoftware.net/vlink/02120846617" target="_blank">
-            <img
-                src="https://m.media-amazon.com/images/M/MV5BMzc4NDc2OWItMTJmNy00MWQxLWExMzktNGIwYjA3MGVlZTE3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg">
-        </a>
-
-        <div class="game-text">
-            Released in 2023,
-            Call of Duty: Modern Warfare III is a fast-paced first-person shooter that directly continues the story
-            of Task Force 141 against Vladimir Makarov. While criticized for a short, rushed campaign, it features
-            modernized, nostalgic multiplayer maps and an open-world PvE Zombies mode.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Grand Theft Auto 4 -->
-    <h1 id="Grand Theft Auto 4" class="title sports">Grand Theft Auto 4</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/grand-theft-auto-4-download-pc-reviews-v17-6/" target="_blank">
-            <img
-                src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/178d09c8-fd53-4dab-88d1-682e2a8c2610/d95dkrb-d1f19b19-fd51-4f90-8ea5-aaca17c915d6.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8xNzhkMDljOC1mZDUzLTRkYWItODhkMS02ODJlMmE4YzI2MTAvZDk1ZGtyYi1kMWYxOWIxOS1mZDUxLTRmOTAtOGVhNS1hYWNhMTdjOTE1ZDYuanBnIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.Jb3pBvJ0oVwzuil79NqMfl74DagnZ02vMLj7dKWTgdo">
-        </a>
-
-        <div class="game-text"><u><i>Server's Owned</i></u><br>
-            Grand Theft Auto IV
-            (2008) is a gritty, action-adventure game focusing on Niko Bellic, an Eastern European war veteran who moves
-            to Liberty City (based on NYC) to escape his past and pursue the American Dream. As he helps his cousin
-            Roman pay off debts, Niko is pulled into a dark underworld of criminals.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Resident Evil 7 Biohazard Gold Edition -->
-    <h1 id="Resident Evil 7 Biohazard Gold Edition" class="title sports">Resident Evil 7 Biohazard Gold Edition</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/biohazard/" target="_blank">
-            <img src="https://image.api.playstation.com/vulcan/ap/rnd/202206/0201/KPgauiM2Yd0ddbZZwXXOdfqh.png">
-        </a>
-
-        <div class="game-text"><u><i>Server's Owned</i></u><br>
-            The Gold Edition contains the full game plus DLC: the Banned Footage Vol. 1 and 2, and the End of Zoe
-            epilogue episode. Also available as a free download to all RE7 owners is the 'Not a Hero' epilogue chapter
-            starring Chris Redfield.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Grand Theft Auto: Vice City -->
-    <h1 id="Grand Theft Auto: Vice City" class="title sports">Grand Theft Auto: Vice City</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/gta-vice-city-download-pc-working-link-step-2/" target="_blank">
-            <img src="https://posterspy.com/wp-content/uploads/2016/04/ViceCity.png">
-        </a>
-
-        <div class="game-text"><u><i>Server's Owned</i></u><br>
-            Grand Theft Auto: Vice City
-            is a 2002 open-world action-adventure game by Rockstar Games that follows Tommy Vercetti’s 1986 rise to
-            power in a fictionalized Miami. Players navigate a 1980s-themed world on foot or in vehicles, completing
-            missions for gangs and building a criminal empire through drug, violent, and business activities.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Bully Scholarship -->
-    <h1 id="Bully Scholarship" class="title sports">Bully Scholarship</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/bully-scholarship-free-download/" target="_blank">
-            <img src="https://allkeys.in/wp-content/uploads/2024/04/Bully-Scholarship-Edition-430x645.png">
-        </a>
-
-        <div class="game-text"><u><i>Server's Owned</i></u><br>
-            Bully: Scholarship Edition
-            is an open-world action-adventure game developed by Rockstar Games that offers a satirical, third-person
-            perspective on school life. The game follows Jimmy Hopkins, a mischievous 15-year-old navigating the social
-            hierarchy, cliques, and staff of the corrupt Bullworth Academy boarding school.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- FOOTER -->
-
-
-    <script>
-        window.onload = function () {
-            document.getElementById("popup").style.display = "block";
-        }
-
-        function closePopup() {
-            document.getElementById("popup").style.display = "none";
-        }
-    </script>
-    <script>
-        function goToContent() {
-            let input = document.getElementById("searchBox").value.trim();
-
-            let element = document.getElementById(input);
-
-            if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
-            }
-        }
-
-    </script>
-    <style>
-        #searchBtn {
-            padding: 12px 20px;
-            font-size: 16px;
-            margin-left: 10px;
-            background: transparent;
-            color: #00f7ff;
-            border: 2px solid #00f7ff;
-            border-radius: 8px;
-            cursor: pointer;
-            box-shadow: 0 0 1px #00f7ff;
-            transition: 0.3s;
-        }
-
-        #searchBtn:hover {
-            background: #00f7ff;
-            color: #020617;
-            box-shadow: 0 0 20px #00f7ff;
-        }
-
-        #suggestions {
-            position: absolute;
-            left: 46.5%;
-            transform: translateX(-50%);
-            width: 240px;
-            background: #020617;
-            border: 1px solid #0B0F1A;
-            border-top: none;
-            border-radius: 0 0 8px 8px;
-
-        }
-
-        .suggestion-item {
-            padding: 10px;
-            cursor: pointer;
-            color: #00f7ff;
-            border-radius: 0 0 8px 8px;
-
-        }
-
-        .suggestion-item:hover {
-            background: #00f7ff;
-            color: #020617;
-        }
-
-        #searchBox {
-            padding: 12px;
-            width: 240px;
-            font-size: 16px;
-            background: #020617;
-            color: #00f7ff;
-            border: 2px solid #00f7ff;
-            border-radius: 8px;
-            outline: none;
-            box-shadow: 0 0 1px #00f7ff;
-            transition: 0.3s;
-        }
-
-        #searchBox::placeholder {
-            color: #00f7ff88;
-        }
-
-        #searchBox:focus {
-            box-shadow: 0 0 15px #00f7ff, 0 0 25px #00f7ff;
-        }
-
-        footer {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            text-align: center;
-            padding: 30px;
-        }
-    </style>
-    <script>
-        const data = ["Grand Theft Auto V", "Bully Scholarship" , "Poppy Playtime: Chapter 2", "Call Of Duty Mordern Warfare 3", "Grand Theft Auto: Vice City", "God Of War", "Minecraft Legends", "Mafia II", "Grand Theft Auto: San Andreas", "Red Dead Redemption 2", "Resident Evil 7 Biohazard Gold Edition", "Grand Theft Auto 4"];
-
-        function showSuggestions() {
-            let input = document.getElementById("searchBox").value.toLowerCase();
-            let box = document.getElementById("suggestions");
-
-            box.innerHTML = "";
-
-            if (input === "") return;
-
-            let filtered = data.filter(item => item.toLowerCase().includes(input));
-
-            filtered.forEach(item => {
-                let div = document.createElement("div");
-                div.classList.add("suggestion-item");
-                div.innerText = item;
-
-                div.onclick = function () {
-                    document.getElementById("searchBox").value = item;
-                    box.innerHTML = "";
-                };
-
-                box.appendChild(div);
-            });
-        }
-    </script>
-    <script>
-        window.onbeforeunload = function () {
-            window.scrollTo(0, 0);
-        };
-    </script>
+  <script src="script.js"></script>
 </body>
-<footer>
-    <h2><a href="https://www.instagram.com/iamshourya_kanha">Click Here to Know About Developer</h2></a>
-    <p>Hey! it's me, Shourya or Pytha baba😅. I literally took 2 months to build this site. So please give me a
-        feedback about it, and yes, this site is under programming, so not all games could be included. So suggest
-        any game you like me to add here.</p>
-    <p>© 2026 Cadencea I India</p>
-</footer>
-
 </html>

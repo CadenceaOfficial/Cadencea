@@ -1,505 +1,191 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <title>Cadencea</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111214" />
+  <meta name="description" content="Sports and management simulation games curated on Cadencea Games." />
+  <title>Sports — Cadencea Games</title>
 
-    <!-- ICON -->
-    <link rel="icon" type="image/png"
-        href="https://freepngdesign.com/content/uploads/images/banana-style-letter-c-4363.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 
-    <style>
-        body {
-            margin: 0;
-            background: radial-gradient(circle at top, #111827, #0B0F1A);
-            font-family: sans-serif;
-            color: #E5E7EB;
-        }
-
-        /* HEADER */
-        .header {
-            background: linear-gradient(180deg, #0B0F1A, #111827);
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 2px solid #1F2937;
-        }
-
-        .logo {
-            font-family: Orbitron;
-            font-size: 8vw;
-            letter-spacing: 6px;
-            margin: 0;
-            transition: 0.3s;
-            display: inline-block;
-            color: #E5E7EB;
-            text-shadow: 0 0 25px #8B5CF6;
-        }
-
-        .logo:hover {
-            transform: scale(1.1);
-            text-shadow: 0 0 700px #8B5CF6, 0 0 10px #22D3EE;
-        }
-
-        .header h3 {
-            color: #F43F5E;
-            letter-spacing: 2px;
-        }
-
-        /* NOTICE BAR */
-        marquee {
-            background: #111827;
-            padding: 12px 0;
-            border-bottom: 1px solid #1F2937;
-        }
-
-        marquee h5 {
-            color: #9CA3AF;
-            margin: 0;
-        }
-
-        #Header_discription {
-            font-family: cursive;
-            text-decoration: line-through;
-
-        }
-
-
-        /* SECTION TITLES */
-        .title {
-            font-family: sans-serif;
-            margin-left: 30px;
-        }
-
-        .action {
-            color: #22D3EE;
-        }
-
-        .horror {
-            color: #F43F5E;
-        }
-
-        .racing {
-            color: #4ADE80;
-        }
-
-        .sports {
-            color: #8B5CF6;
-        }
-
-        /* GAME CARD */
-        .game {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 30px;
-            align-items: center;
-            background: #111827;
-            margin: 20px;
-            border-radius: 12px;
-            border: 1px solid #1F2937;
-            transition: 0.3s;
-        }
-
-        .game:hover {
-            transform: scale(1.02);
-            border-color: #8B5CF6;
-            box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
-        }
-
-        .game img {
-            width: 100%;
-            max-width: 300px;
-            border-radius: 10px;
-            border: 2px solid #1F2937;
-            transition: 0.3s;
-        }
-
-        .game img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px #22D3EE;
-        }
-
-        .game-text {
-            flex: 1;
-            font-size: 16px;
-            line-height: 1.6;
-            color: #9CA3AF;
-        }
-
-        .redirect {
-            color: #F43F5E;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #0B0F1A;
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #1F2937;
-        }
-
-        footer a {
-            color: #22D3EE;
-            text-decoration: dotted underline;
-        }
-
-        footer a:hover {
-            text-shadow: 0 0 10px #22D3EE;
-        }
-
-        /* POPUP */
-        .popup {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-        }
-
-        .popup-content {
-            background: #111827;
-            padding: 20px;
-            margin: 20% auto;
-            width: 80%;
-            max-width: 300px;
-            text-align: center;
-            border-radius: 10px;
-            border: 1px solid #1F2937;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .popup button {
-            margin-top: 10px;
-            padding: 8px 15px;
-            background: #8B5CF6;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 6px;
-        }
-
-        .popup button:hover {
-            box-shadow: 0 0 10px #8B5CF6;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* MOBILE */
-        @media (max-width: 768px) {
-            .game {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .title {
-                text-align: center;
-                margin-left: 0;
-            }
-
-            .logo:hover,
-            .game img:hover {
-                transform: none;
-                box-shadow: none;
-                text-shadow: none;
-            }
-        }
-    </style>
+  <noscript>
+    <style>.reveal, [data-hero-stagger] { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Cadencea Games</span>
+        <span class="brand-byline">by Shourya Sinha</span>
+      </a>
 
-    <!-- HEADER -->
-    <div class="header">
-        <h1 class="logo"><a id="link_main" href="https://shourya-sinha6754.github.io/Cadencea/">CADENCEA</h1></a>
-        <h3 id="Header_discription">NEW ERA OF GAMES</h3>
-    </div>
-    <style>
-        #link_main {
-            text-decoration: none;
-            color: white;
-        }
-    </style>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">All</a></li>
+        <li><a href="action-game.html">Action</a></li>
+        <li><a href="horror-games.html">Horror</a></li>
+        <li><a href="racing.html">Racing</a></li>
+        <li><a class="is-active" href="sports.html">Sports</a></li>
+        <li class="nav-indicator" aria-hidden="true"></li>
+      </ul>
 
-    <marquee>
-        <h5>
-            Please note that Cadencea doesn't support illegal downloads. All links are external.All the images are used
-            for Representation purpose only!!!
-        </h5>
-    </marquee><br><br>
-    <center><input type="text" id="searchBox" onkeyup="showSuggestions()" placeholder="First Letter Capital Only...">
-        <div id="suggestions"></div>
-        <button id="searchBtn" onclick="goToContent()">Search</button>
-    </center>
-    <!--Fifa 23-->
-    <h1 id="Fifa 23" class="title action">Fifa 23</h1>
-    <div class="game">
-        <a href="https://www.apunkasoftware.net/vlink/02051544041" target="_blank">
-            <img src="https://cdn.dotpe.in/longtail/store-items/8071193/oStTBNnL.webp">
-        </a>
+      <div class="nav-actions">
+        <a class="button header-link" href="https://cadenceaofficial.github.io/Shourya-Sinha/">Cadencea</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
 
-        <div class="game-text">
-            FIFA 23 is a football simulation game released by
-            Electronic Arts on September 30, 2022, marking the 30th and final installment in the EA Sports FIFA series.
-            It features HyperMotion2 technology for enhanced, realistic gameplay, introduces women’s club football, and
-            includes both men’s and women’s World Cup modes.
-            <br><br>
-            <b class="redirect">Tap image to Download</b>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <a class="breadcrumb" href="index.html" data-hero-stagger style="--stagger: 0">&larr; All categories</a>
+        <h1 id="hero-title" data-hero-stagger style="--stagger: 1">Sports</h1>
+        <p class="hero-copy" data-hero-stagger style="--stagger: 2">Football, cricket, wrestling, cue sports, and franchise management titles.</p>
+        <p class="hero-note" data-hero-stagger style="--stagger: 3">All links lead to external third-party sources. Cover images are used for reference only.</p>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="catalog-toolbar reveal">
+          <div class="catalog-heading">
+            <h2 id="catalog-title">Titles</h2>
+            <p class="catalog-meta num" id="catalogCount" data-unit="titles" data-singular="title">7 titles</p>
+          </div>
+
+          <label class="search-field" for="catalogSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input class="search-input" id="catalogSearch" type="search" placeholder="Search sports games…" autocomplete="off" aria-label="Search sports games" />
+          </label>
         </div>
-    </div>
 
-    <!-- WWE 2K25-->
-    <h1 id="WWE 2K25" class="title horror">WWE 2K25</h1>
-    <div class="game">
-        <a href="https://www.apunkasoftware.net/vlink/02113746542" target="_blank">
-            <img
-                src="https://images.hindustantimes.com/tech/img/2025/01/30/1600x900/wwe_2k25_1738220299029_1738220322471.png">
-        </a>
+        <div class="catalog-list">
+          <article class="catalog-row reveal" style="--delay: 0ms" data-search="fifa 23 football ea sports">
+            <a class="catalog-thumb" href="https://www.apunkasoftware.net/vlink/02051544041" target="_blank" rel="noopener noreferrer">
+              <img src="https://cdn.dotpe.in/longtail/store-items/8071193/oStTBNnL.webp" alt="FIFA 23" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>01</span><span>&middot;</span><span>2022</span></div>
+              <h3 class="catalog-title"><a href="https://www.apunkasoftware.net/vlink/02051544041" target="_blank" rel="noopener noreferrer">FIFA 23</a></h3>
+              <p class="catalog-desc">Football simulation featuring HyperMotion2 animations, club leagues, and men&rsquo;s and women&rsquo;s World Cup tournaments.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://www.apunkasoftware.net/vlink/02051544041" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
 
-        <div class="game-text">
-            The Need for Speed Payback Deluxe Edition is an enhanced version of the action-racing game, offering 3-day
-            early access, exclusive customization items (Platinum Blue Underglow, license plate), 5 shipments, and
-            in-game discounts. It includes the Platinum Car Pack, Deluxe Edition items, and upcoming DLC packs.
-            <br><br>
-            <b class="redirect">Tap image to download</b>
+          <article class="catalog-row reveal" style="--delay: 50ms" data-search="wwe 2k25 wrestling bloodline">
+            <a class="catalog-thumb" href="https://www.apunkasoftware.net/vlink/02113746542" target="_blank" rel="noopener noreferrer">
+              <img src="https://images.hindustantimes.com/tech/img/2025/01/30/1600x900/wwe_2k25_1738220299029_1738220322471.png" alt="WWE 2K25" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>02</span><span>&middot;</span><span>2025</span></div>
+              <h3 class="catalog-title"><a href="https://www.apunkasoftware.net/vlink/02113746542" target="_blank" rel="noopener noreferrer">WWE 2K25</a></h3>
+              <p class="catalog-desc">Wrestling simulation featuring over 300 superstars, Chain Wrestling, Underground matches, and The Bloodline Showcase.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://www.apunkasoftware.net/vlink/02113746542" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 100ms" data-search="carx street racing">
+            <a class="catalog-thumb" href="https://www.apunkasoftware.net/vlink/02065044789" target="_blank" rel="noopener noreferrer">
+              <img src="https://m.media-amazon.com/images/M/MV5BZjYxNDgxMzctZGU0MC00ZTYxLWFkMjItY2FlMWU0NDRhYjk0XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg" alt="CarX Street" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>03</span></div>
+              <h3 class="catalog-title"><a href="https://www.apunkasoftware.net/vlink/02065044789" target="_blank" rel="noopener noreferrer">CarX Street</a></h3>
+              <p class="catalog-desc">Open-world street motorsport across Sunset City with vehicle tuning and competitive time-attack clubs.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://www.apunkasoftware.net/vlink/02065044789" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 150ms" data-search="ea sports cricket 2002">
+            <a class="catalog-thumb" href="https://thefileslocker.net/52cfb595tu1v.html" target="_blank" rel="noopener noreferrer">
+              <img src="https://assets-prd.ignimgs.com/2023/10/07/cricket02-1696702445238.jpg?crop=1%3A1%2Csmart&format=jpg&auto=webp&quality=80" alt="EA Sports Cricket 2002" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>04</span><span>&middot;</span><span>2002</span></div>
+              <h3 class="catalog-title"><a href="https://thefileslocker.net/52cfb595tu1v.html" target="_blank" rel="noopener noreferrer">EA Sports Cricket 2002</a></h3>
+              <p class="catalog-desc">Classic PC cricket simulation featuring 10 international teams, Test matches, World Cup tournaments, and pitch conditions.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://thefileslocker.net/52cfb595tu1v.html" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 200ms" data-search="pro evolution soccer 2019 pes konami">
+            <a class="catalog-thumb" href="https://www.apunkasoftware.net/vlink/02111546520" target="_blank" rel="noopener noreferrer">
+              <img src="https://s.pacn.ws/1/p/vp/pro-evolution-soccer-2019-570617.18.jpg?v=s43hnp" alt="Pro Evolution Soccer 2019" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>05</span><span>&middot;</span><span>2018</span></div>
+              <h3 class="catalog-title"><a href="https://www.apunkasoftware.net/vlink/02111546520" target="_blank" rel="noopener noreferrer">Pro Evolution Soccer 2019</a></h3>
+              <p class="catalog-desc">Konami football title focused on realistic ball physics, visible fatigue, and tactical on-pitch play.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://www.apunkasoftware.net/vlink/02111546520" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 250ms" data-search="3d pool billiards and snooker">
+            <a class="catalog-thumb" href="https://thefileslocker.net/575cz5icac2j.html" target="_blank" rel="noopener noreferrer">
+              <img src="https://image.api.playstation.com/vulcan/img/rnd/202106/0415/Bj3mm4dWbH6nxJZnZovVQfZR.png" alt="3D Pool: Billiards and Snooker" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>06</span></div>
+              <h3 class="catalog-title"><a href="https://thefileslocker.net/575cz5icac2j.html" target="_blank" rel="noopener noreferrer">3D Pool: Billiards and Snooker</a></h3>
+              <p class="catalog-desc">Cue-sports simulation featuring 8-ball, 9-ball, 10-ball, and snooker with AI opponents and local two-player mode.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://thefileslocker.net/575cz5icac2j.html" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 0ms" data-search="franchise hockey manager 8 nhl">
+            <a class="catalog-thumb" href="https://thefileslocker.net/ydozs5upgj7l.html" target="_blank" rel="noopener noreferrer">
+              <img src="https://cdn1.epicgames.com/offer/c0c1086e89f84494ba1c1da9c9500280/EGS_FranchiseHockeyManager8_OutoftheParkDevelopments_S2_1200x1600-731b93a3f55a4fc877db4a89e3a8e6f0" alt="Franchise Hockey Manager 8" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>07</span><span>&middot;</span><span>2021</span></div>
+              <h3 class="catalog-title"><a href="https://thefileslocker.net/ydozs5upgj7l.html" target="_blank" rel="noopener noreferrer">Franchise Hockey Manager 8</a></h3>
+              <p class="catalog-desc">Deep hockey management simulation with NHL licensing, financial strategy, and historical leagues dating back to 1917.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://thefileslocker.net/ydozs5upgj7l.html" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
         </div>
+
+        <p class="empty-state" id="emptyState" hidden>No matching titles in Sports.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-note">Built by Shourya Sinha. Suggest a game to add to the directory.</p>
+        <p style="margin-top: 6px;">&copy; 2026 Cadencea &middot; India</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/iamshourya_kanha" target="_blank" rel="noopener noreferrer">Instagram &nearr;</a>
+        <a href="index.html">All categories</a>
+      </div>
     </div>
+  </footer>
 
-    <!-- CarX Street -->
-    <h1 id="CarX Street" class="title racing">CarX Street</h1>
-    <div class="game">
-        <a href="https://www.apunkasoftware.net/vlink/02065044789" target="_blank">
-            <img
-                src="https://m.media-amazon.com/images/M/MV5BZjYxNDgxMzctZGU0MC00ZTYxLWFkMjItY2FlMWU0NDRhYjk0XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg">
-        </a>
-
-        <div class="game-text">
-            Released in March 2025,
-            WWE 2K25 on Steam on PC is a premier wrestling simulation featuring over 300 superstars, enhanced gameplay
-            with returning "Chain Wrestling," and new "Underground" MMA-style matches. It highlights "The Bloodline"
-            dynasty in Showcase mode, introduces intergender matches, and features online multiplayer in MyGM on the WWE
-            2K website.
-            <br><br>
-            <b class="redirect">Tap image to download</b>
-        </div>
-    </div>
-
-    <!-- EA Sports Cricket 2002 -->
-    <h1 id="EA Sports Cricket 2002" class="title sports">EA Sports Cricket 2002</h1>
-    <div class="game">
-        <a href="https://thefileslocker.net/52cfb595tu1v.html" target="_blank">
-            <img
-                src="https://assets-prd.ignimgs.com/2023/10/07/cricket02-1696702445238.jpg?crop=1%3A1%2Csmart&format=jpg&auto=webp&quality=80">
-        </a>
-
-        <div class="game-text">
-            EA Sports Cricket 2002
-            is a classic simulation game released for PC and PS2, beloved for its intuitive batting/bowling controls,,
-            iconic intro, and, detailed gameplay including Test matches and World Cup tournaments. Featuring 10
-            international teams, it allows players to experience, realistic match conditions, where weather and pitch
-            influence, ball movement
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Pro Evolution Soccer 2019 -->
-    <h1 id="Pro Evolution Soccer 2019" class="title sports">Pro Evolution Soccer 2019</h1>
-    <div class="game">
-        <a href="https://www.apunkasoftware.net/vlink/02111546520" target="_blank">
-            <img src="https://s.pacn.ws/1/p/vp/pro-evolution-soccer-2019-570617.18.jpg?v=s43hnp">
-        </a>
-
-        <div class="game-text">
-            Pro Evolution Soccer 2019 (PES 2019) is
-            a 2018 football simulation game by Konami, celebrated for its realistic gameplay, improved ball physics, and
-            "The Power of Football" theme. It features enhanced visual fidelity with 4K HDR, increased player
-            individuality, and visible fatigue, focusing on a refined on-pitch experience rather than extensive
-            licensing.
-
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- 3D Pool: Billiards and Snooker -->
-    <h1 id="3D Pool: Billiards and Snooker" class="title sports">3D Pool: Billiards and Snooker</h1>
-    <div class="game">
-        <a href="https://thefileslocker.net/575cz5icac2j.html" target="_blank">
-            <img src="https://image.api.playstation.com/vulcan/img/rnd/202106/0415/Bj3mm4dWbH6nxJZnZovVQfZR.png">
-        </a>
-
-        <div class="game-text">
-            3D Pool: Billiards and Snooker (or Remastered) is
-            a simulation game offering realistic 3D table sports, including 8-ball, 9-ball, 10-ball, and snooker. It
-            features single-player against AI, local multiplayer for two players, and multiple difficulty levels with
-            customisable ball and cue skins, providing an arcade-like pool hall experience at home..
-
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Franchise Hockey Manager 8 -->
-    <h1 id="Franchise Hockey Manager 8" class="title sports">Franchise Hockey Manager 8</h1>
-    <div class="game">
-        <a href="https://thefileslocker.net/ydozs5upgj7l.html" target="_blank">
-            <img
-                src="https://cdn1.epicgames.com/offer/c0c1086e89f84494ba1c1da9c9500280/EGS_FranchiseHockeyManager8_OutoftheParkDevelopments_S2_1200x1600-731b93a3f55a4fc877db4a89e3a8e6f0">
-        </a>
-
-        <div class="game-text">
-            Franchise Hockey Manager 8
-            is a detailed text-based sports management simulation released in Oct 2021 by Out of the Park Developments.
-            It allows players to manage teams globally, featuring NHL licensing, deep financial management, historical
-            play from 1917, and updated 2D game simulation.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-
-    <script>
-        const data = ["Fifa 23", "3D Pool: Billiards and Snooker", "Franchise Hockey Manager 8", "EA Sports Cricket 2002", "CarX Street", "WWE 2K25"];
-
-        function showSuggestions() {
-            let input = document.getElementById("searchBox").value.toLowerCase();
-            let box = document.getElementById("suggestions");
-
-            box.innerHTML = "";
-
-            if (input === "") return;
-
-            let filtered = data.filter(item => item.toLowerCase().includes(input));
-
-            filtered.forEach(item => {
-                let div = document.createElement("div");
-                div.classList.add("suggestion-item");
-                div.innerText = item;
-
-                div.onclick = function () {
-                    document.getElementById("searchBox").value = item;
-                    box.innerHTML = "";
-                };
-
-                box.appendChild(div);
-            });
-        }
-
-        window.onload = function () {
-            document.getElementById("popup").style.display = "block";
-        }
-
-        function closePopup() {
-            document.getElementById("popup").style.display = "none";
-        }
-    </script>
-    <script>
-        function goToContent() {
-            let input = document.getElementById("searchBox").value.trim();
-
-            let element = document.getElementById(input);
-
-            if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
-            }
-        }
-
-    </script>
-    <style>
-        #searchBtn {
-            padding: 12px 20px;
-            font-size: 16px;
-            margin-left: 10px;
-            background: transparent;
-            color: #00f7ff;
-            border: 2px solid #00f7ff;
-            border-radius: 8px;
-            cursor: pointer;
-            box-shadow: 0 0 1px #00f7ff;
-            transition: 0.3s;
-        }
-
-        #searchBtn:hover {
-            background: #00f7ff;
-            color: #020617;
-            box-shadow: 0 0 20px #00f7ff;
-        }
-
-        #suggestions {
-            position: absolute;
-            left: 46.5%;
-            transform: translateX(-50%);
-            width: 240px;
-            background: #020617;
-            border: 1px solid #0B0F1A;
-            border-top: none;
-            border-radius: 0 0 8px 8px;
-
-        }
-
-        .suggestion-item {
-            padding: 10px;
-            cursor: pointer;
-            color: #00f7ff;
-            border-radius: 0 0 8px 8px;
-
-        }
-
-        .suggestion-item:hover {
-            background: #00f7ff;
-            color: #020617;
-        }
-
-        #searchBox {
-            padding: 12px;
-            width: 240px;
-            font-size: 16px;
-            background: #020617;
-            color: #00f7ff;
-            border: 2px solid #00f7ff;
-            border-radius: 8px;
-            outline: none;
-            box-shadow: 0 0 1px #00f7ff;
-            transition: 0.3s;
-        }
-
-        #searchBox::placeholder {
-            color: #00f7ff88;
-        }
-
-        #searchBox:focus {
-            box-shadow: 0 0 15px #00f7ff, 0 0 25px #00f7ff;
-        }
-
-        footer {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            text-align: center;
-            padding: 30px;
-        }
-    </style>
-    <script>
-        window.onbeforeunload = function () {
-            window.scrollTo(0, 0);
-        };
-    </script>
+  <script src="script.js"></script>
 </body>
-<footer>
-    <h2><a href="https://www.instagram.com/iamshourya_kanha">Click Here to Know About Developer</h2></a>
-    <p>Hey! it's me, Shourya or Pytha baba😅. I literally took 2 months to build this site. So please give me a
-        feedback about it, and yes, this site is under programming, so not all games could be included. So suggest
-        any game you like me to add here.</p>
-    <p>© 2026 Cadencea I India</p>
-</footer>
-
 </html>

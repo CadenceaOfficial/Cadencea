@@ -1,609 +1,261 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <title>Cadencea</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111214" />
+  <meta name="description" content="Horror and puzzle games curated on Cadencea Games." />
+  <title>Horror &amp; Puzzle — Cadencea Games</title>
 
-    <!-- ICON -->
-    <link rel="icon" type="image/png"
-        href="https://freepngdesign.com/content/uploads/images/banana-style-letter-c-4363.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 
-    <style>
-        body {
-            margin: 0;
-            background: radial-gradient(circle at top, #111827, #0B0F1A);
-            font-family: sans-serif;
-            color: #E5E7EB;
-        }
-
-        /* HEADER */
-        .header {
-            background: linear-gradient(180deg, #0B0F1A, #111827);
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 2px solid #1F2937;
-        }
-
-        .logo {
-            font-family: Orbitron;
-            font-size: 8vw;
-            letter-spacing: 6px;
-            margin: 0;
-            transition: 0.3s;
-            display: inline-block;
-            color: #E5E7EB;
-            text-shadow: 0 0 25px #8B5CF6;
-        }
-
-        .logo:hover {
-            transform: scale(1.1);
-            text-shadow: 0 0 700px #8B5CF6, 0 0 10px #22D3EE;
-        }
-
-        .header h3 {
-            color: #F43F5E;
-            letter-spacing: 2px;
-        }
-
-        /* NOTICE BAR */
-        marquee {
-            background: #111827;
-            padding: 12px 0;
-            border-bottom: 1px solid #1F2937;
-        }
-
-        marquee h5 {
-            color: #9CA3AF;
-            margin: 0;
-        }
-
-        #Header_discription {
-            font-family: cursive;
-            text-decoration: line-through;
-
-        }
-
-
-        /* SECTION TITLES */
-        .title {
-            font-family: sans-serif;
-            margin-left: 30px;
-        }
-
-        .action {
-            color: #22D3EE;
-        }
-
-        .horror {
-            color: #F43F5E;
-        }
-
-        .racing {
-            color: #4ADE80;
-        }
-
-        .sports {
-            color: #8B5CF6;
-        }
-
-        /* GAME CARD */
-        .game {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 30px;
-            align-items: center;
-            background: #111827;
-            margin: 20px;
-            border-radius: 12px;
-            border: 1px solid #1F2937;
-            transition: 0.3s;
-        }
-
-        .game:hover {
-            transform: scale(1.02);
-            border-color: #8B5CF6;
-            box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
-        }
-
-        .game img {
-            width: 100%;
-            max-width: 300px;
-            border-radius: 10px;
-            border: 2px solid #1F2937;
-            transition: 0.3s;
-        }
-
-        .game img:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px #22D3EE;
-        }
-
-        .game-text {
-            flex: 1;
-            font-size: 16px;
-            line-height: 1.6;
-            color: #9CA3AF;
-        }
-
-        .redirect {
-            color: #F43F5E;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #0B0F1A;
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #1F2937;
-        }
-
-        footer a {
-            color: #22D3EE;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            text-shadow: 0 0 10px #22D3EE;
-        }
-
-        /* POPUP */
-        .popup {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-        }
-
-        .popup-content {
-            background: #111827;
-            padding: 20px;
-            margin: 20% auto;
-            width: 80%;
-            max-width: 300px;
-            text-align: center;
-            border-radius: 10px;
-            border: 1px solid #1F2937;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .popup button {
-            margin-top: 10px;
-            padding: 8px 15px;
-            background: #8B5CF6;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 6px;
-        }
-
-        .popup button:hover {
-            box-shadow: 0 0 10px #8B5CF6;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* MOBILE */
-        @media (max-width: 768px) {
-            .game {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .title {
-                text-align: center;
-                margin-left: 0;
-            }
-
-            .logo:hover,
-            .game img:hover {
-                transform: none;
-                box-shadow: none;
-                text-shadow: none;
-            }
-        }
-    </style>
+  <noscript>
+    <style>.reveal, [data-hero-stagger] { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Cadencea Games</span>
+        <span class="brand-byline">by Shourya Sinha</span>
+      </a>
 
-    <!-- HEADER -->
-    <div class="header">
-        <h1 class="logo"><a id="link_main" href="https://shourya-sinha6754.github.io/Cadencea/">CADENCEA</h1></a>
-        <h3 id="Header_discription">NEW ERA OF GAMES</h3>
-    </div>
-    <style>
-        #link_main {
-            text-decoration: none;
-            color: white;
-        }
-    </style>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">All</a></li>
+        <li><a href="action-game.html">Action</a></li>
+        <li><a class="is-active" href="horror-games.html">Horror</a></li>
+        <li><a href="racing.html">Racing</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li class="nav-indicator" aria-hidden="true"></li>
+      </ul>
 
-    <marquee>
-        <h5>
-            Please note that Cadencea doesn't support illegal downloads. All links are external.All the images are used
-            for Representation purpose only!!!
-        </h5>
-    </marquee><br><br>
-    <center><input type="text" id="searchBox" onkeyup="showSuggestions()" placeholder="First Letter Capital Only...">
-        <div id="suggestions"></div>
-        <button id="searchBtn" onclick="goToContent()">Search</button>
-    </center>
-    <!--the last of us-->
-    <h1 id="the Last Of Us" class="title action">The Last Of Us</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/the-last-us-download-for-pc-windows-56-20379/" target="_blank">
-            <img src="https://onthewall.co.uk/cdn/shop/files/pp34971.jpg?v=1740171557">
-        </a>
+      <div class="nav-actions">
+        <a class="button header-link" href="https://cadenceaofficial.github.io/Shourya-Sinha/">Cadencea</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
 
-        <div class="game-text">
-            The Last of Us is a critically acclaimed post-apocalyptic action-adventure franchise
-            created by Naughty Dog. It follows Joel, a hardened smuggler, escorting Ellie, a teenage
-            girl immune to a fungal infection, across a collapsed United States. Known for emotional
-            storytelling, the series spans games and a TV show focusing on survival, morality, and
-            love.
-            <br><br>
-            <b class="redirect">Tap image to Download</b>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <a class="breadcrumb" href="index.html" data-hero-stagger style="--stagger: 0">&larr; All categories</a>
+        <h1 id="hero-title" data-hero-stagger style="--stagger: 1">Horror &amp; Puzzle</h1>
+        <p class="hero-copy" data-hero-stagger style="--stagger: 2">Survival horror classics, co-op investigations, and psychological thrillers.</p>
+        <p class="hero-note" data-hero-stagger style="--stagger: 3">All links lead to external third-party sources. Cover images are used for reference only.</p>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="catalog-toolbar reveal">
+          <div class="catalog-heading">
+            <h2 id="catalog-title">Titles</h2>
+            <p class="catalog-meta num" id="catalogCount" data-unit="titles" data-singular="title">12 titles</p>
+          </div>
+
+          <label class="search-field" for="catalogSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input class="search-input" id="catalogSearch" type="search" placeholder="Search horror games…" autocomplete="off" aria-label="Search horror games" />
+          </label>
         </div>
-    </div>
 
-    <!-- Resident Evil 4-->
-    <h1 id="resident Evil 4" class="title horror">Resident Evil 4</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/resident-evil-4-download-pc-full-version-2014-2/" target="_blank">
-            <img
-                src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0cd47e73-13d0-4574-99e7-6989ec6ac3fc/dg674qi-75eaf74d-81af-4d4f-a820-68b093f56a3d.png/v1/fill/w_1280,h_1815,q_80,strp/resident_evil_4__2005____poster_by_thepatchedvest_dg674qi-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTgxNSIsInBhdGgiOiIvZi8wY2Q0N2U3My0xM2QwLTQ1NzQtOTllNy02OTg5ZWM2YWMzZmMvZGc2NzRxaS03NWVhZjc0ZC04MWFmLTRkNGYtYTgyMC02OGIwOTNmNTZhM2QucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.GR74pMaFR0v8bEoAGNzCxy6usO2FWFcq4JHiY7_czuk">
-        </a>
+        <div class="catalog-list">
+          <article class="catalog-row reveal" style="--delay: 0ms" data-search="the last of us joel ellie naughty dog">
+            <a class="catalog-thumb" href="https://oceantogames.com/the-last-us-download-for-pc-windows-56-20379/" target="_blank" rel="noopener noreferrer">
+              <img src="https://onthewall.co.uk/cdn/shop/files/pp34971.jpg?v=1740171557" alt="The Last of Us" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>01</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/the-last-us-download-for-pc-windows-56-20379/" target="_blank" rel="noopener noreferrer">The Last of Us</a></h3>
+              <p class="catalog-desc">Post-apocalyptic survival story following Joel and Ellie across a collapsed United States.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/the-last-us-download-for-pc-windows-56-20379/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
 
-        <div class="game-text">
-            Resident Evil 4 is a seminal 2005 third-person survival horror game (remade in 2023) where
-            agent Leon S. Kennedy rescues the US President's daughter from a Spanish cult. It redefined
-            the series with intense action, over-the-shoulder shooting, and resource management, focusing
-            on fighting parasite-infected villagers rather than traditional zombies.
-            <br><br>
-            <b class="redirect">Tap image to download</b>
+          <article class="catalog-row reveal" style="--delay: 50ms" data-search="resident evil 4 leon kennedy">
+            <a class="catalog-thumb" href="https://oceantogames.com/resident-evil-4-download-pc-full-version-2014-2/" target="_blank" rel="noopener noreferrer">
+              <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0cd47e73-13d0-4574-99e7-6989ec6ac3fc/dg674qi-75eaf74d-81af-4d4f-a820-68b093f56a3d.png/v1/fill/w_1280,h_1815,q_80,strp/resident_evil_4__2005____poster_by_thepatchedvest_dg674qi-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTgxNSIsInBhdGgiOiIvZi8wY2Q0N2U3My0xM2QwLTQ1NzQtOTllNy02OTg5ZWM2YWMzZmMvZGc2NzRxaS03NWVhZjc0ZC04MWFmLTRkNGYtYTgyMC02OGIwOTNmNTZhM2QucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.GR74pMaFR0v8bEoAGNzCxy6usO2FWFcq4JHiY7_czuk" alt="Resident Evil 4" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>02</span><span>&middot;</span><span>2005</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/resident-evil-4-download-pc-full-version-2014-2/" target="_blank" rel="noopener noreferrer">Resident Evil 4</a></h3>
+              <p class="catalog-desc">Over-the-shoulder survival horror following agent Leon S. Kennedy on a rescue mission in rural Spain.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/resident-evil-4-download-pc-full-version-2014-2/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 100ms" data-search="phasmophobia ghost co-op">
+            <a class="catalog-thumb" href="https://oceantogames.com/phasmophobia-free-download/" target="_blank" rel="noopener noreferrer">
+              <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/dcce58143237583.627b0756215f1.jpg" alt="Phasmophobia" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>03</span><span>&middot;</span><span>Co-op</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/phasmophobia-free-download/" target="_blank" rel="noopener noreferrer">Phasmophobia</a></h3>
+              <p class="catalog-desc">Four-player co-op paranormal investigation using EMF readers, spirit boxes, and cameras to identify ghost types.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/phasmophobia-free-download/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 150ms" data-search="evil nun the broken mask">
+            <a class="catalog-thumb" href="https://oceantogames.com/evil-nun-broken-mask-good-bad-kid-early-access-free-download/" target="_blank" rel="noopener noreferrer">
+              <img src="https://meridiem-games.com/backoffice/public/uploads/games/cWDckN.jpg" alt="Evil Nun: The Broken Mask" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>04</span></div>
+              <h3 class="catalog-title"><a href="https://oceantogames.com/evil-nun-broken-mask-good-bad-kid-early-access-free-download/" target="_blank" rel="noopener noreferrer">Evil Nun: The Broken Mask</a></h3>
+              <p class="catalog-desc">First-person stealth horror where players solve puzzles and evade Sister Madeline inside an isolated school.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://oceantogames.com/evil-nun-broken-mask-good-bad-kid-early-access-free-download/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 200ms" data-search="fears to fathom ironbark lookout">
+            <a class="catalog-thumb" href="https://www.mediafire.com/file_premium/hnibqtkediyypnw/Fears_to_Fathom_-_Ironbark_Lookout_%2528Www.ApunKaGames.Com%2529.rar/file" target="_blank" rel="noopener noreferrer">
+              <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2506160/capsule_616x353.jpg?t=1761626826" alt="Fears to Fathom: Ironbark Lookout" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>05</span><span>&middot;</span><span>Episodic</span></div>
+              <h3 class="catalog-title"><a href="https://www.mediafire.com/file_premium/hnibqtkediyypnw/Fears_to_Fathom_-_Ironbark_Lookout_%2528Www.ApunKaGames.Com%2529.rar/file" target="_blank" rel="noopener noreferrer">Fears to Fathom: Ironbark Lookout</a></h3>
+              <p class="catalog-desc">Episodic psychological horror focused on grounded atmosphere, suspense, and late-night fire-lookout tension.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://www.mediafire.com/file_premium/hnibqtkediyypnw/Fears_to_Fathom_-_Ironbark_Lookout_%2528Www.ApunKaGames.Com%2529.rar/file" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 250ms" data-search="screaming in the basement">
+            <a class="catalog-thumb" href="https://www.akglinks.com/vlink/03025348401" target="_blank" rel="noopener noreferrer">
+              <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3441360/78314bd9692a7cdded6e9ea2008fd43d1d777990/capsule_616x353.jpg?t=1773576737" alt="Screaming in the Basement" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>06</span><span>&middot;</span><span>2025</span></div>
+              <h3 class="catalog-title"><a href="https://www.akglinks.com/vlink/03025348401" target="_blank" rel="noopener noreferrer">Screaming in the Basement</a></h3>
+              <p class="catalog-desc">First-person psychological thriller where investigative reporter Mike uncovers a family tragedy.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://www.akglinks.com/vlink/03025348401" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 0ms" data-search="resident evil 2 remake leon claire">
+            <a class="catalog-thumb" href="https://thefileslocker.net/h86izj4qydbj.html" target="_blank" rel="noopener noreferrer">
+              <img src="https://i.pinimg.com/736x/c4/a9/28/c4a928f1a47b474d319a52c10bbc5382.jpg" alt="Resident Evil 2" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>07</span><span>&middot;</span><span>2019</span></div>
+              <h3 class="catalog-title"><a href="https://thefileslocker.net/h86izj4qydbj.html" target="_blank" rel="noopener noreferrer">Resident Evil 2</a></h3>
+              <p class="catalog-desc">Survival horror remake following Leon S. Kennedy and Claire Redfield through the Raccoon Police Department.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://thefileslocker.net/h86izj4qydbj.html" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 50ms" data-search="pacify co-op">
+            <a class="catalog-thumb" href="https://thefileslocker.net/kwosm20b7e0d.html" target="_blank" rel="noopener noreferrer">
+              <img src="https://cdn2.steamgriddb.com/grid/2ce2e482f494b7b70408d7a57396ebf4.png" alt="Pacify" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>08</span><span>&middot;</span><span>Suggested by Amrit Raj Sinha</span></div>
+              <h3 class="catalog-title"><a href="https://thefileslocker.net/kwosm20b7e0d.html" target="_blank" rel="noopener noreferrer">Pacify</a></h3>
+              <p class="catalog-desc">Cooperative survival horror where investigators explore haunted locations and gather ritual items to calm a possessed spirit.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://thefileslocker.net/kwosm20b7e0d.html" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 100ms" data-search="resident evil 3 nemesis jill valentine">
+            <a class="catalog-thumb" href="https://dn710602.ca.archive.org/0/items/ResidentEvil3NemesisUSA/Resident%20Evil%203%20-%20Nemesis%20%28USA%29.zip" target="_blank" rel="noopener noreferrer">
+              <img src="https://m.media-amazon.com/images/M/MV5BMzI2ZWQ0ZjItZDE4Ni00YWJhLThjNjYtOGIwYWZmMWE4MjZmXkEyXkFqcGc@._V1_.jpg" alt="Resident Evil 3: Nemesis" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>09</span><span>&middot;</span><span>1999</span><span>&middot;</span><span>Suggested by Atharv Vyas</span></div>
+              <h3 class="catalog-title"><a href="https://dn710602.ca.archive.org/0/items/ResidentEvil3NemesisUSA/Resident%20Evil%203%20-%20Nemesis%20%28USA%29.zip" target="_blank" rel="noopener noreferrer">Resident Evil 3: Nemesis</a></h3>
+              <p class="catalog-desc">PlayStation classic following Jill Valentine&rsquo;s escape from Raccoon City while pursued by the Nemesis bioweapon.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://dn710602.ca.archive.org/0/items/ResidentEvil3NemesisUSA/Resident%20Evil%203%20-%20Nemesis%20%28USA%29.zip" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 150ms" data-search="kamla indian horror exorcism">
+            <a class="catalog-thumb" href="https://dl.google.com/tag/s/CiZ7NDdCMDdENzEtNTA1RC00NjY1LUFGRDQtNDk3MkEzMEM2NTMwfRIEYmV0YRpdClsIBxIgb3JnYW5pYy1wYy1nYW1lcy1kZXRhaWxzLXdpbmRvd3MaFmh0dHBzOi8vd3d3Lmdvb2dsZS5jb20o38vUCTIYY29tLm1hZG1hbnRyYWdhbWVzLmthbWxhKisI7gsSJns2ZGY4ZTExYy01YzUwLTQ5YTAtOGNhNS1hZWM3N2I0MTU4NjV9MtICCh5LYW1sYSAtIEhvcnJvciBFeG9yY2lzbSBFc2NhcGUSYwphaHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vcGxheS9nYW1lcy9ncGdmZS9nYW1lY2FyZHN2Mi9jb20ubWFkbWFudHJhZ2FtZXMua2FtbGFfY2FyZF9iYWNrZ3JvdW5kLnBuZxpsCmpodHRwczovL3BsYXktbGguZ29vZ2xldXNlcmNvbnRlbnQuY29tL1lrM1B6dHJRMUFTdFd2NTFyd2tjZHM3TFRtYnRXZ3otT3ZTdUtuOHRyZ2E0bFVUYmxCSDJoNGRra2hHRWFxTXJhZ1phIl0KW2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL3BsYXkvZ2FtZXMvZ3BnZmUvZ2FtZWNhcmRzdjIvY29tLm1hZG1hbnRyYWdhbWVzLmthbWxhX2NhcmRfbG9nby5wbmc6qANnb29nbGVwbGF5Z2FtZXM6Ly9kZWVwbGluay9kZXRhaWxzP2lkPWNvbS5tYWRtYW50cmFnYW1lcy5rYW1sYSZlaXA9Q280QkNoaGpiMjB1YldGa2JXRnVkSEpoWjJGdFpYTXVhMkZ0YkdFU2NoSndDbE5vZEhSd2N6b3ZMM0JzWVhrdVoyOXZaMnhsTG1OdmJTOXdZeTF6ZEc5eVpTOW5ZVzFsY3k5a1pYUmhhV3h6UDJsa1BXTnZiUzV0WVdSdFlXNTBjbUZuWVcxbGN5NXJZVzFzWVNab2JEMWxibDlKVGhJQUdoZG9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVXVZMjl0THhJY1FWZHNjSFpZUVY5RVFtTTRjRFo1WmxSTGIxUkVOR2x6VUV4Q1RSai0xSTdPMERNJTNEJnBjaWQ9b3JnYW5pYy1wYy1nYW1lcy1kZXRhaWxzLXdpbmRvd3MmZG9jLXJlZmVycmVyPWh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vJnNvdXJjZS1wYXRoPS9wYy1zdG9yZS9nYW1lcy9kZXRhaWxzSgVlbi1JTlIEYnBoZQ/play/games/install/Install-Kamla%20-%20Horror%20Exorcism%20Escape-GooglePlayGames.exe" target="_blank" rel="noopener noreferrer">
+              <img src="https://hyrockersgaming.com/wp-content/uploads/Kamla-1.webp" alt="Kamla" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>10</span><span>&middot;</span><span>Server&rsquo;s Owned</span></div>
+              <h3 class="catalog-title"><a href="https://dl.google.com/tag/s/CiZ7NDdCMDdENzEtNTA1RC00NjY1LUFGRDQtNDk3MkEzMEM2NTMwfRIEYmV0YRpdClsIBxIgb3JnYW5pYy1wYy1nYW1lcy1kZXRhaWxzLXdpbmRvd3MaFmh0dHBzOi8vd3d3Lmdvb2dsZS5jb20o38vUCTIYY29tLm1hZG1hbnRyYWdhbWVzLmthbWxhKisI7gsSJns2ZGY4ZTExYy01YzUwLTQ5YTAtOGNhNS1hZWM3N2I0MTU4NjV9MtICCh5LYW1sYSAtIEhvcnJvciBFeG9yY2lzbSBFc2NhcGUSYwphaHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vcGxheS9nYW1lcy9ncGdmZS9nYW1lY2FyZHN2Mi9jb20ubWFkbWFudHJhZ2FtZXMua2FtbGFfY2FyZF9iYWNrZ3JvdW5kLnBuZxpsCmpodHRwczovL3BsYXktbGguZ29vZ2xldXNlcmNvbnRlbnQuY29tL1lrM1B6dHJRMUFTdFd2NTFyd2tjZHM3TFRtYnRXZ3otT3ZTdUtuOHRyZ2E0bFVUYmxCSDJoNGRra2hHRWFxTXJhZ1phIl0KW2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL3BsYXkvZ2FtZXMvZ3BnZmUvZ2FtZWNhcmRzdjIvY29tLm1hZG1hbnRyYWdhbWVzLmthbWxhX2NhcmRfbG9nby5wbmc6qANnb29nbGVwbGF5Z2FtZXM6Ly9kZWVwbGluay9kZXRhaWxzP2lkPWNvbS5tYWRtYW50cmFnYW1lcy5rYW1sYSZlaXA9Q280QkNoaGpiMjB1YldGa2JXRnVkSEpoWjJGdFpYTXVhMkZ0YkdFU2NoSndDbE5vZEhSd2N6b3ZMM0JzWVhrdVoyOXZaMnhsTG1OdmJTOXdZeTF6ZEc5eVpTOW5ZVzFsY3k5a1pYUmhhV3h6UDJsa1BXTnZiUzV0WVdSdFlXNTBjbUZuWVcxbGN5NXJZVzFzWVNab2JEMWxibDlKVGhJQUdoZG9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVXVZMjl0THhJY1FWZHNjSFpZUVY5RVFtTTRjRFo1WmxSTGIxUkVOR2x6VUV4Q1RSai0xSTdPMERNJTNEJnBjaWQ9b3JnYW5pYy1wYy1nYW1lcy1kZXRhaWxzLXdpbmRvd3MmZG9jLXJlZmVycmVyPWh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vJnNvdXJjZS1wYXRoPS9wYy1zdG9yZS9nYW1lcy9kZXRhaWxzSgVlbi1JTlIEYnBoZQ/play/games/install/Install-Kamla%20-%20Horror%20Exorcism%20Escape-GooglePlayGames.exe" target="_blank" rel="noopener noreferrer">Kamla</a></h3>
+              <p class="catalog-desc">First-person survival horror set in a 1980s Indian mansion where you perform an exorcism ritual while escaping danger.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://dl.google.com/tag/s/CiZ7NDdCMDdENzEtNTA1RC00NjY1LUFGRDQtNDk3MkEzMEM2NTMwfRIEYmV0YRpdClsIBxIgb3JnYW5pYy1wYy1nYW1lcy1kZXRhaWxzLXdpbmRvd3MaFmh0dHBzOi8vd3d3Lmdvb2dsZS5jb20o38vUCTIYY29tLm1hZG1hbnRyYWdhbWVzLmthbWxhKisI7gsSJns2ZGY4ZTExYy01YzUwLTQ5YTAtOGNhNS1hZWM3N2I0MTU4NjV9MtICCh5LYW1sYSAtIEhvcnJvciBFeG9yY2lzbSBFc2NhcGUSYwphaHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vcGxheS9nYW1lcy9ncGdmZS9nYW1lY2FyZHN2Mi9jb20ubWFkbWFudHJhZ2FtZXMua2FtbGFfY2FyZF9iYWNrZ3JvdW5kLnBuZxpsCmpodHRwczovL3BsYXktbGguZ29vZ2xldXNlcmNvbnRlbnQuY29tL1lrM1B6dHJRMUFTdFd2NTFyd2tjZHM3TFRtYnRXZ3otT3ZTdUtuOHRyZ2E0bFVUYmxCSDJoNGRra2hHRWFxTXJhZ1phIl0KW2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL3BsYXkvZ2FtZXMvZ3BnZmUvZ2FtZWNhcmRzdjIvY29tLm1hZG1hbnRyYWdhbWVzLmthbWxhX2NhcmRfbG9nby5wbmc6qANnb29nbGVwbGF5Z2FtZXM6Ly9kZWVwbGluay9kZXRhaWxzP2lkPWNvbS5tYWRtYW50cmFnYW1lcy5rYW1sYSZlaXA9Q280QkNoaGpiMjB1YldGa2JXRnVkSEpoWjJGdFpYTXVhMkZ0YkdFU2NoSndDbE5vZEhSd2N6b3ZMM0JzWVhrdVoyOXZaMnhsTG1OdmJTOXdZeTF6ZEc5eVpTOW5ZVzFsY3k5a1pYUmhhV3h6UDJsa1BXTnZiUzV0WVdSdFlXNTBjbUZuWVcxbGN5NXJZVzFzWVNab2JEMWxibDlKVGhJQUdoZG9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVXVZMjl0THhJY1FWZHNjSFpZUVY5RVFtTTRjRFo1WmxSTGIxUkVOR2x6VUV4Q1RSai0xSTdPMERNJTNEJnBjaWQ9b3JnYW5pYy1wYy1nYW1lcy1kZXRhaWxzLXdpbmRvd3MmZG9jLXJlZmVycmVyPWh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vJnNvdXJjZS1wYXRoPS9wYy1zdG9yZS9nYW1lcy9kZXRhaWxzSgVlbi1JTlIEYnBoZQ/play/games/install/Install-Kamla%20-%20Horror%20Exorcism%20Escape-GooglePlayGames.exe" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 200ms" data-search="resident evil 6 leon chris jake ada">
+            <a class="catalog-thumb" href="https://www.oceanofgamese.com/resident-evil-6-free-download/" target="_blank" rel="noopener noreferrer">
+              <img src="https://m.media-amazon.com/images/I/71loK76w3aL._AC_UF894,1000_QL80_.jpg" alt="Resident Evil 6" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>11</span><span>&middot;</span><span>2012</span><span>&middot;</span><span>Suggested by Aditya Kumar Keshri / Atharv Vyas / Amrit Raj Sinha</span></div>
+              <h3 class="catalog-title"><a href="https://www.oceanofgamese.com/resident-evil-6-free-download/" target="_blank" rel="noopener noreferrer">Resident Evil 6</a></h3>
+              <p class="catalog-desc">Action-oriented third-person shooter featuring four interlocking campaigns against the global C-virus outbreak.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://www.oceanofgamese.com/resident-evil-6-free-download/" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
+
+          <article class="catalog-row reveal" style="--delay: 250ms" data-search="fears to fathom carson house">
+            <a class="catalog-thumb" href="https://ankergames.net/game/fears-to-fathom-carson-house" target="_blank" rel="noopener noreferrer">
+              <img src="https://static.wikia.nocookie.net/butt-spectrum-club/images/a/ae/Fears_to_Fathom_Carson_House.png/revision/latest?cb=20250120142356" alt="Fears to Fathom: Carson House" loading="lazy" />
+            </a>
+            <div class="catalog-body">
+              <div class="catalog-kicker num"><span>12</span><span>&middot;</span><span>Server&rsquo;s Owned</span></div>
+              <h3 class="catalog-title"><a href="https://ankergames.net/game/fears-to-fathom-carson-house" target="_blank" rel="noopener noreferrer">Fears to Fathom: Carson House</a></h3>
+              <p class="catalog-desc">Third episode of Fears to Fathom where a weekend house-sitting job turns into a tense night of survival.</p>
+            </div>
+            <div class="catalog-action">
+              <a class="button button-primary" href="https://ankergames.net/game/fears-to-fathom-carson-house" target="_blank" rel="noopener noreferrer">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+            </div>
+          </article>
         </div>
+
+        <p class="empty-state" id="emptyState" hidden>No matching titles in Horror &amp; Puzzle.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-note">Built by Shourya Sinha. Suggest a game to add to the directory.</p>
+        <p style="margin-top: 6px;">&copy; 2026 Cadencea &middot; India</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/iamshourya_kanha" target="_blank" rel="noopener noreferrer">Instagram &nearr;</a>
+        <a href="index.html">All categories</a>
+      </div>
     </div>
+  </footer>
 
-    <!-- Phasmophobia -->
-    <h1 id="phasmophobia" class="title racing">Phasmophobia</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/phasmophobia-free-download/" target="_blank">
-            <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/dcce58143237583.627b0756215f1.jpg">
-        </a>
-
-        <div class="game-text">
-            Phasmophobia is a 4-player co-op psychological horror game where players act as ghost hunters
-            investigating paranormal activity in haunted locations. Using specialized equipment (EMF readers,
-            spirit boxes, cameras), players gather evidence to identify the ghost type while managing their
-            sanity to avoid attacks in an immersive, voice-responsive environment.
-            <br><br>
-            <b class="redirect">Tap image to download</b>
-        </div>
-    </div>
-
-    <!-- Evil Nun: The Broken Mask -->
-    <h1 id="evil Nun: The Broken Mask" class="title sports">Evil Nun: The Broken Mask</h1>
-    <div class="game">
-        <a href="https://oceantogames.com/evil-nun-broken-mask-good-bad-kid-early-access-free-download/"
-            target="_blank">
-            <img src="https://meridiem-games.com/backoffice/public/uploads/games/cWDckN.jpg">
-        </a>
-
-        <div class="game-text">
-            Evil Nun
-            is a popular first-person survival horror game where players must escape a dilapidated school guarded by
-            Sister Madeline, a terrifying nun who can hear every movement. Players explore, solve puzzles, and hide,
-            often while gathering mask pieces, to escape while facing jump scares and a tense atmosphere, commonly
-            available on Android, PC, and Steam.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- fears To Fathom - Ironbark Lookout -->
-    <h1 id="fears To Fathom - Ironbark Lookout" class="title sports">Fears To Fathom</h1>
-    <div class="game">
-        <a href="https://www.mediafire.com/file_premium/hnibqtkediyypnw/Fears_to_Fathom_-_Ironbark_Lookout_%2528Www.ApunKaGames.Com%2529.rar/file"
-            target="_blank">
-            <img
-                src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2506160/capsule_616x353.jpg?t=1761626826">
-        </a>
-
-        <div class="game-text">
-            Fears to Fathom
-            is an episodic psychological horror game series where players experience interactive, short stories based on
-            the real-life accounts of survivors. Developed by Rayll, it focuses on building intense atmosphere,
-            suspense, and paranoia over traditional jump scares, often using a VHS-style aesthetic to enhance the
-            unsettling, grounded feel.
-
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Screming In The Basement -->
-    <h1 id="screming In The Basement" class="title sports">Screming In The Basement</h1>
-    <div class="game">
-        <a href="https://www.akglinks.com/vlink/03025348401" target="_blank">
-            <img
-                src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3441360/78314bd9692a7cdded6e9ea2008fd43d1d777990/capsule_616x353.jpg?t=1773576737">
-        </a>
-
-        <div class="game-text">
-            Screaming In The Basement
-            (2025) is a first-person psychological horror game developed by Massbolt Games. Players take on the role of
-            an investigative reporter named Mike, exploring a terrifying, realistic, and story-rich environment in a
-            "walking simulator" format. It focuses on atmospheric tension, exploring a dark, curse-laden story of a
-            tragic family murder.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Resident Evil 2 -->
-    <h1 id="resident Evil 2" class="title sports">Resident Evil 2</h1>
-    <div class="game">
-        <a href="https://thefileslocker.net/h86izj4qydbj.html" target="_blank">
-            <img src="https://i.pinimg.com/736x/c4/a9/28/c4a928f1a47b474d319a52c10bbc5382.jpg">
-        </a>
-
-        <div class="game-text">
-            Resident Evil 2 (2019) is a critically acclaimed survival horror remake of the 1998 classic, focusing on
-            Leon S. Kennedy and Claire Redfield attempting to escape a zombie-infested Raccoon City. Players navigate
-            the Raccoon Police Department and surrounding areas, solving puzzles and managing limited ammunition,
-            featuring an over-the-shoulder view, modern graphics, and intense atmospheric horror.
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Pacify -->
-    <h1 id="pacify" class="title sports">Pacify</h1>
-    <div class="game">
-        <a href="https://thefileslocker.net/kwosm20b7e0d.html" target="_blank">
-            <img src="https://cdn2.steamgriddb.com/grid/2ce2e482f494b7b70408d7a57396ebf4.png">
-        </a>
-
-        <div class="game-text">
-            <b><u><I>Suggested by Amrit Raj Sinha</u></I></b>
-            <p>Pacify
-                is a cooperative first-person survival horror game where players, as paranormal investigators, must
-                explore
-                a haunted location to stop a possessed entity, usually a young girl. Players work together to solve
-                puzzles,
-                find keys, and locate specific items (like dolls or firewood) to burn in a central furnace to "pacify"
-                the
-                spirit.
-                <br><br>
-                <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Resident Evil 3: Nemesis -->
-    <h1 id="resident Evil 3: Nemesis" class="title sports">Resident Evil 3: Nemesis</h1>
-    <div class="game">
-        <a href="https://dn710602.ca.archive.org/0/items/ResidentEvil3NemesisUSA/Resident%20Evil%203%20-%20Nemesis%20%28USA%29.zip"
-            target="_blank">
-            <img
-                src="https://m.media-amazon.com/images/M/MV5BMzI2ZWQ0ZjItZDE4Ni00YWJhLThjNjYtOGIwYWZmMWE4MjZmXkEyXkFqcGc@._V1_.jpg">
-        </a>
-
-        <div class="game-text">
-            <b><u><I>Suggested by Atharv Vyas</u></I></b>
-            <p>Resident Evil 3: Nemesis
-                (1999) is a iconic survival horror game for the original PlayStation, focusing on Jill Valentine’s
-                desperate attempt to escape Raccoon City while being pursued by a relentless bioweapon, the Nemesis. Set
-                concurrently with Resident Evil 2, it introduced faster-paced action, including a dodge move and
-                180-degree turns.
-                <br><br>
-                <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Kamla-->
-    <h1 id="kamla" class="title sports">Kamla</h1>
-    <div class="game">
-        <a href="https://dl.google.com/tag/s/CiZ7NDdCMDdENzEtNTA1RC00NjY1LUFGRDQtNDk3MkEzMEM2NTMwfRIEYmV0YRpdClsIBxIgb3JnYW5pYy1wYy1nYW1lcy1kZXRhaWxzLXdpbmRvd3MaFmh0dHBzOi8vd3d3Lmdvb2dsZS5jb20o38vUCTIYY29tLm1hZG1hbnRyYWdhbWVzLmthbWxhKisI7gsSJns2ZGY4ZTExYy01YzUwLTQ5YTAtOGNhNS1hZWM3N2I0MTU4NjV9MtICCh5LYW1sYSAtIEhvcnJvciBFeG9yY2lzbSBFc2NhcGUSYwphaHR0cHM6Ly93d3cuZ3N0YXRpYy5jb20vcGxheS9nYW1lcy9ncGdmZS9nYW1lY2FyZHN2Mi9jb20ubWFkbWFudHJhZ2FtZXMua2FtbGFfY2FyZF9iYWNrZ3JvdW5kLnBuZxpsCmpodHRwczovL3BsYXktbGguZ29vZ2xldXNlcmNvbnRlbnQuY29tL1lrM1B6dHJRMUFTdFd2NTFyd2tjZHM3TFRtYnRXZ3otT3ZTdUtuOHRyZ2E0bFVUYmxCSDJoNGRra2hHRWFxTXJhZ1phIl0KW2h0dHBzOi8vd3d3LmdzdGF0aWMuY29tL3BsYXkvZ2FtZXMvZ3BnZmUvZ2FtZWNhcmRzdjIvY29tLm1hZG1hbnRyYWdhbWVzLmthbWxhX2NhcmRfbG9nby5wbmc6qANnb29nbGVwbGF5Z2FtZXM6Ly9kZWVwbGluay9kZXRhaWxzP2lkPWNvbS5tYWRtYW50cmFnYW1lcy5rYW1sYSZlaXA9Q280QkNoaGpiMjB1YldGa2JXRnVkSEpoWjJGdFpYTXVhMkZ0YkdFU2NoSndDbE5vZEhSd2N6b3ZMM0JzWVhrdVoyOXZaMnhsTG1OdmJTOXdZeTF6ZEc5eVpTOW5ZVzFsY3k5a1pYUmhhV3h6UDJsa1BXTnZiUzV0WVdSdFlXNTBjbUZuWVcxbGN5NXJZVzFzWVNab2JEMWxibDlKVGhJQUdoZG9kSFJ3Y3pvdkwzZDNkeTVuYjI5bmJHVXVZMjl0THhJY1FWZHNjSFpZUVY5RVFtTTRjRFo1WmxSTGIxUkVOR2x6VUV4Q1RSai0xSTdPMERNJTNEJnBjaWQ9b3JnYW5pYy1wYy1nYW1lcy1kZXRhaWxzLXdpbmRvd3MmZG9jLXJlZmVycmVyPWh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vJnNvdXJjZS1wYXRoPS9wYy1zdG9yZS9nYW1lcy9kZXRhaWxzSgVlbi1JTlIEYnBoZQ/play/games/install/Install-Kamla%20-%20Horror%20Exorcism%20Escape-GooglePlayGames.exe"
-            target="_blank">
-            <img src="https://hyrockersgaming.com/wp-content/uploads/Kamla-1.webp">
-        </a>
-
-        <div class="game-text">
-            <b><u><I>Server's Owned</u></I></b>
-            <p>Kamla
-                is a first-person, Indian-made survival horror game developed by MadMantra Games, available on PC and
-                Mobile. Players act as a Tantrik tasked with exorcising a newlywed woman possessed by a demon in a
-                1980s-themed Indian mansion, featuring high-tension gameplay inspired by classics like Outlast.
-                <br><br>
-            </p>
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Resident Evil 6 -->
-    <h1 id="resident Evil 6" class="title sports">Resident Evil 6</h1>
-    <div class="game">
-        <a href="https://www.oceanofgamese.com/resident-evil-6-free-download/" target="_blank">
-            <img src="https://m.media-amazon.com/images/I/71loK76w3aL._AC_UF894,1000_QL80_.jpg">
-        </a>
-
-        <div class="game-text">
-            <b><u><I>Suggested By Aditya Kumar Keshri/ Atharv Vyas/ Amrit Raj Sinha</u></I></b>
-            <p>Resident Evil 6 (2012) is
-                a chaotic, action-heavy third-person shooter that departs from survival horror for a blockbuster,
-                globetrotting experience. Featuring four interlocking campaigns, players control Leon, Chris, Jake, and
-                Ada as they fight the C-virus, offering fast-paced combat, co-op, and intense, cinematic set pieces.
-                <br><br>
-            </p>
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <!-- Fears to Fathom - Carson House -->
-    <h1 id="fears to Fathom - Carson House" class="title sports">Fears to Fathom - Carson House</h1>
-    <div class="game">
-        <a href="https://ankergames.net/game/fears-to-fathom-carson-house" target="_blank">
-            <img
-                src="https://static.wikia.nocookie.net/butt-spectrum-club/images/a/ae/Fears_to_Fathom_Carson_House.png/revision/latest?cb=20250120142356">
-        </a>
-
-        <div class="game-text">
-            <b><u><I>Server's Owned</u></I></b>
-            <p>Fears to Fathom : Carson House
-                In the third episode of Fears to Fathom you play as Noah Baker, an 18 year old who got a small job offer
-                to house-sit for the COO of a local media company for the weekend, he takes the offer as he had nothing
-                interesting going on for that weekend. It wasn't long before he began experiencing something very
-                unsettling about the place. Little did he know what was about to come. He survived as he made the right
-                choices.
-                The Gameplay
-                <br><br>
-            </p>
-            <br><br>
-            <b class="redirect">Tap image to downlaod</b>
-        </div>
-    </div>
-    <script>
-        const data = ["resident Evil 3: Nemesis", "kamla", "fears to Fathom - Carson House", "pacify", "screming In The Basement", "fears To Fathom - Ironbark Lookout", "evil Nun: The Broken Mask", "phasmophobia", "resident Evil 4"];
-
-        function showSuggestions() {
-            let input = document.getElementById("searchBox").value.toLowerCase();
-            let box = document.getElementById("suggestions");
-
-            box.innerHTML = "";
-
-            if (input === "") return;
-
-            let filtered = data.filter(item => item.includes(input));
-
-            filtered.forEach(item => {
-                let div = document.createElement("div");
-                div.classList.add("suggestion-item");
-                div.innerText = item;
-
-                div.onclick = function () {
-                    document.getElementById("searchBox").value = item;
-                    box.innerHTML = "";
-                };
-
-                box.appendChild(div);
-            });
-        }
-
-        window.onload = function () {
-            document.getElementById("popup").style.display = "block";
-        }
-
-        function closePopup() {
-            document.getElementById("popup").style.display = "none";
-        }
-    </script>
-    <script>
-        function goToContent() {
-            let input = document.getElementById("searchBox").value.trim();
-
-            let element = document.getElementById(input);
-
-            if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
-            }
-        }
-
-    </script>
-    <style>
-        #searchBtn {
-            padding: 12px 20px;
-            font-size: 16px;
-            margin-left: 10px;
-            background: transparent;
-            color: #00f7ff;
-            border: 2px solid #00f7ff;
-            border-radius: 8px;
-            cursor: pointer;
-            box-shadow: 0 0 1px #00f7ff;
-            transition: 0.3s;
-        }
-
-        #searchBtn:hover {
-            background: #00f7ff;
-            color: #020617;
-            box-shadow: 0 0 20px #00f7ff;
-        }
-
-        #suggestions {
-            position: absolute;
-            left: 46.5%;
-            transform: translateX(-50%);
-            width: 240px;
-            background: #020617;
-            border: 1px solid #0B0F1A;
-            border-top: none;
-            border-radius: 0 0 8px 8px;
-
-        }
-
-        .suggestion-item {
-            padding: 10px;
-            cursor: pointer;
-            color: #00f7ff;
-            border-radius: 0 0 8px 8px;
-
-        }
-
-        .suggestion-item:hover {
-            background: #00f7ff;
-            color: #020617;
-        }
-
-        #searchBox {
-            padding: 12px;
-            width: 240px;
-            font-size: 16px;
-            background: #020617;
-            color: #00f7ff;
-            border: 2px solid #00f7ff;
-            border-radius: 8px;
-            outline: none;
-            box-shadow: 0 0 1px #00f7ff;
-            transition: 0.3s;
-        }
-
-        #searchBox::placeholder {
-            color: #00f7ff88;
-        }
-
-        #searchBox:focus {
-            box-shadow: 0 0 15px #00f7ff, 0 0 25px #00f7ff;
-        }
-
-        footer {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            text-align: center;
-            padding: 30px;
-        }
-    </style>
-    <script>
-        window.onbeforeunload = function () {
-            window.scrollTo(0, 0);
-        };
-    </script>
+  <script src="script.js"></script>
 </body>
-<footer>
-    <h2><a href="https://www.instagram.com/iamshourya_kanha">Click Here to Know About Developer</h2></a>
-    <p>Hey! it's me, Shourya or Pytha baba😅. I literally took 2 months to build this site. So please give me a
-        feedback about it, and yes, this site is under programming, so not all games could be included. So suggest
-        any game you like me to add here.</p>
-    <p>© 2026 Cadencea I India</p>
-</footer>
-
 </html>
